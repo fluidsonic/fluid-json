@@ -19,6 +19,18 @@ class StandardReaderAcceptTest {
 
 
 	@Test
+	fun testOffsetAfterNumberAcrossBufferBoundary() {
+		val json = "[" + " ".repeat(2045) + "1234,5]"
+		reader(json).apply {
+			readListStart()
+			expect(readLong()).toBe(1234L)
+			expect(nextToken).toBe(JsonToken.numberValue)
+			expect(offset).toBe(json.indexOf('5'))
+		}
+	}
+
+
+	@Test
 	fun testLargeInput() {
 		reader(Resources.stream("large.json").reader()).apply {
 			val value = readMap()
