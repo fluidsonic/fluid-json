@@ -40,7 +40,7 @@ internal class TextInput(private val source: Reader) : Closeable by source {
 
 			this.bufferEndIndex = 1 + unreadCharacterCount
 			this.bufferStartIndex = 1
-			this.readCharacterCountNotInBufferAnymore += bufferStartIndex + 1
+			this.readCharacterCountNotInBufferAnymore += bufferStartIndex - 1
 
 			return true
 		}
